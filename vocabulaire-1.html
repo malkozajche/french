@@ -537,7 +537,6 @@
     function stopSpeak() {
       clearTimeout(practiceSpeakTimer);
       clearTimeout(quizSpeakTimer);
-      clearTimeout(quizAdvanceTimer);
       if (window.speechSynthesis) speechSynthesis.cancel();
     }
 
@@ -604,7 +603,10 @@
     let quizItems = [];
     let quizIdx = 0;
     let quizScore = 0;
+    let quizRound = 0;
     function startQuiz() {
+      quizRound++;
+      clearTimeout(quizAdvanceTimer);
       const words = shuffle(VOCAB.filter(v => v.cat !== "phrase"));
       const phrases = shuffle(VOCAB.filter(v => v.cat === "phrase"));
       const picked = [
@@ -686,7 +688,13 @@
           fb.textContent = w.fr + " — " + w.de;
           fb.className = "feedback bad";
         }
-        quizAdvanceTimer = setTimeout(() => { quizIdx++; showQuiz(); }, 1000);
+        const round = quizRound;
+        clearTimeout(quizAdvanceTimer);
+        quizAdvanceTimer = setTimeout(() => {
+          if (round !== quizRound) return;
+          quizIdx++;
+          showQuiz();
+        }, 1000);
       };
     }
     document.getElementById("quiz-start").onclick = startQuiz;
