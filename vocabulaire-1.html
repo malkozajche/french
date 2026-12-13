@@ -284,8 +284,10 @@
 
     <section id="panel-quiz" class="panel">
       <div class="stage" id="quiz-stage">
-        <p class="q-meta">Quiz · Bilder, Wörter, Sätze</p>
-        <p class="q-prompt">12 Fragen, beide Richtungen</p>
+        <div id="quiz-intro">
+          <p class="q-meta">Quiz · Bilder, Wörter, Sätze</p>
+          <p class="q-prompt">12 Fragen, beide Richtungen</p>
+        </div>
         <div class="cta-row"><button class="btn mango" id="quiz-start" type="button">Quiz starten</button></div>
         <div class="progress-bar" id="quiz-bar-wrap" style="display:none"><div class="progress-fill" id="quiz-progress"></div></div>
         <p class="q-meta" id="quiz-meta" style="display:none"></p>
@@ -319,7 +321,7 @@
     const VOCAB = [
       { id: "clip", cat: "people", icon: "i-clip", fr: "un clip", ipa: "[œ̃ klip]", de: "ein Videoclip",
         ex: "La classe va enregistrer un clip vidéo.", exDe: "Die Klasse wird einen Videoclip aufnehmen." },
-      { id: "homme", cat: "people", icon: "i-homme", fr: "un homme", ipa: "[œ̃ ɔm]", de: "ein Mann",
+      { id: "homme", cat: "people", icon: "i-homme", fr: "un homme", ipa: "[œ̃ nɔm]", de: "ein Mann",
         ex: "Qui est l'homme là-bas ? — C'est le père de Hakim.", exDe: "Wer ist der Mann dort? — Das ist Hakims Vater." },
       { id: "sourire", cat: "people", icon: "i-sourire", fr: "le sourire", ipa: "[lə suʁiʁ]", de: "das Lächeln",
         ex: "Elle a un beau sourire.", exDe: "Sie hat ein schönes Lächeln." },
@@ -334,7 +336,7 @@
       { id: "court", cat: "look", icon: "i-court", fr: "court / courte", ipa: "[kuʁ / kuʁt]", de: "kurz",
         ex: "Elle a les cheveux courts.", exDe: "Sie hat kurze Haare.",
         note: "Bei Körperteilen immer les: les cheveux, les yeux." },
-      { id: "brun", cat: "look", icon: "i-brun", fr: "brun / brune", ipa: "[bʁœ̃ / bʁyn]", de: "braun",
+      { id: "brun", cat: "look", icon: "i-brun", fr: "brun / brune", ipa: "[bʁœ̃ / bʁyn]", de: "braun (für Haare)",
         ex: "Elle a les cheveux bruns.", exDe: "Sie hat braune Haare." },
       { id: "blond", cat: "look", icon: "i-blond", fr: "blond / blonde", ipa: "[blɔ̃ / blɔ̃d]", de: "blond",
         ex: "Elle n'est pas blonde.", exDe: "Sie ist nicht blond." },
@@ -363,13 +365,13 @@
         ex: "Elle porte une robe noire.", exDe: "Sie trägt ein schwarzes Kleid." },
       { id: "jean", cat: "clothes", icon: "i-jean", fr: "un jean", ipa: "[œ̃ dʒin]", de: "eine Jeans",
         ex: "Il porte un jean.", exDe: "Er trägt eine Jeans." },
-      { id: "anorak", cat: "clothes", icon: "i-anorak", fr: "un anorak", ipa: "[œ̃ anɔʁak]", de: "ein Anorak",
+      { id: "anorak", cat: "clothes", icon: "i-anorak", fr: "un anorak", ipa: "[œ̃ nanɔʁak]", de: "ein Anorak",
         ex: "Prends ton anorak, il pleut.", exDe: "Nimm deinen Anorak, es regnet." },
       { id: "masque", cat: "clothes", icon: "i-masque", fr: "un masque", ipa: "[œ̃ mask]", de: "eine Maske",
         ex: "Il porte un masque.", exDe: "Er trägt eine Maske.",
         note: "Im Französischen maskulin: un masque." },
-      { id: "casquette", cat: "clothes", icon: "i-casquette", fr: "une casquette", ipa: "[yn kaskɛt]", de: "eine Mütze",
-        ex: "Il porte une casquette bleue.", exDe: "Er trägt eine blaue Mütze." },
+      { id: "casquette", cat: "clothes", icon: "i-casquette", fr: "une casquette", ipa: "[yn kaskɛt]", de: "eine Schirmmütze",
+        ex: "Il porte une casquette bleue.", exDe: "Er trägt eine blaue Schirmmütze." },
       { id: "pantalon", cat: "clothes", icon: "i-pantalon", fr: "un pantalon", ipa: "[œ̃ pɑ̃talɔ̃]", de: "eine Hose",
         ex: "M. Bensoussan porte un pantalon bleu.", exDe: "Herr Bensoussan trägt eine blaue Hose." },
       { id: "short", cat: "clothes", icon: "i-short", fr: "un short", ipa: "[œ̃ ʃɔʁt]", de: "Shorts, kurze Hosen",
@@ -529,6 +531,8 @@
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
+        const leavingPractice = btn.dataset.tab !== "practice" && document.getElementById("panel-practice").classList.contains("active");
+        if (leavingPractice) stopPracticeAudio();
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
         btn.classList.add("active");
@@ -540,12 +544,18 @@
 
     let practiceList = [];
     let practiceIdx = 0;
+    let practiceTimer = 0;
+    function stopPracticeAudio() {
+      clearTimeout(practiceTimer);
+      if (window.speechSynthesis) speechSynthesis.cancel();
+    }
     function startPractice() {
       practiceList = shuffle(VOCAB.filter(v => v.cat !== "phrase")).slice(0, 10);
       practiceIdx = 0;
       showPractice();
     }
     function showPractice() {
+      stopPracticeAudio();
       const item = practiceList[practiceIdx];
       if (!item) return;
       document.getElementById("practice-meta").textContent = `Wort ${practiceIdx + 1} von ${practiceList.length}`;
@@ -560,7 +570,7 @@
       ).join("");
       const play = () => speak(item.fr, "fr", true);
       document.getElementById("practice-listen").onclick = play;
-      setTimeout(play, 180);
+      practiceTimer = setTimeout(play, 180);
       document.getElementById("practice-choices").onclick = (e) => {
         const b = e.target.closest(".choice");
         if (!b || b.disabled) return;
@@ -588,6 +598,11 @@
     let quizItems = [];
     let quizIdx = 0;
     let quizScore = 0;
+    let quizSpeakTimer = 0;
+    function stopQuizSpeech() {
+      clearTimeout(quizSpeakTimer);
+      if (window.speechSynthesis) speechSynthesis.cancel();
+    }
     function startQuiz() {
       const words = shuffle(VOCAB.filter(v => v.cat !== "phrase"));
       const phrases = shuffle(VOCAB.filter(v => v.cat === "phrase"));
@@ -598,6 +613,7 @@
       quizItems = shuffle(picked);
       quizIdx = 0;
       quizScore = 0;
+      document.getElementById("quiz-intro").style.display = "none";
       document.getElementById("quiz-start").style.display = "none";
       document.getElementById("quiz-end").style.display = "none";
       document.getElementById("quiz-bar-wrap").style.display = "block";
@@ -607,6 +623,7 @@
       showQuiz();
     }
     function showQuiz() {
+      stopQuizSpeech();
       const q = quizItems[quizIdx];
       if (!q) {
         ["quiz-choices", "quiz-listen", "quiz-prompt", "quiz-meta", "quiz-bar-wrap", "quiz-pic"].forEach(id => {
@@ -640,7 +657,7 @@
         prompt = "Deutsch für: " + w.fr;
         listen.style.display = "inline-flex";
         listen.onclick = () => speak(w.fr, "fr", true);
-        setTimeout(() => speak(w.fr, "fr", true), 160);
+        quizSpeakTimer = setTimeout(() => speak(w.fr, "fr", true), 160);
         options = shuffle([w, ...mates]).map(o => ({ id: o.id, label: o.de }));
       } else {
         prompt = "Übersetze:\n" + w.exDe;
@@ -653,6 +670,7 @@
       document.getElementById("quiz-choices").onclick = (e) => {
         const b = e.target.closest(".choice");
         if (!b || b.disabled) return;
+        clearTimeout(quizSpeakTimer);
         document.querySelectorAll("#quiz-choices .choice").forEach(c => {
           c.disabled = true;
           if (c.dataset.id === w.id) c.classList.add("correct");
@@ -677,7 +695,14 @@
     function generateWorksheet() {
       const words = shuffle(VOCAB.filter(v => v.cat !== "phrase")).slice(0, 8).map((w, i) => ({ ...w, dir: i % 2 === 0 ? "deToFr" : "frToDe" }));
       const used = new Set(words.map(w => w.id));
-      const sentences = shuffle(VOCAB.filter(v => !used.has(v.id))).slice(0, 2);
+      const seenSentence = new Set();
+      const sentences = [];
+      for (const v of shuffle(VOCAB.filter(item => !used.has(item.id) && /[.!?]$/.test(item.exDe)))) {
+        if (seenSentence.has(v.exDe)) continue;
+        seenSentence.add(v.exDe);
+        sentences.push(v);
+        if (sentences.length === 2) break;
+      }
       const today = new Date().toLocaleDateString("de-DE", { day: "numeric", month: "short", year: "numeric" });
       const wordsHtml = words.map(w => {
         const prompt = w.dir === "deToFr" ? w.de : w.fr;
@@ -710,6 +735,9 @@
       if (!document.getElementById("worksheet").dataset.ready) generateWorksheet();
       window.print();
     };
+    window.addEventListener("beforeprint", () => {
+      if (!document.getElementById("worksheet").dataset.ready) generateWorksheet();
+    });
 
     renderFilters();
     renderGrid();
