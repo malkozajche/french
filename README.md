@@ -49,6 +49,11 @@ https://htmlpreview.github.io/?https://github.com/malkozajche/french/blob/main/g
 
 Nine short answers from Maya’s own worksheets, with pictures, a write-it-yourself round, picture games (Alt/Jung, who the land feeds, source detective, epochs, Ötzi), the full study sheet, a picture quiz, and the practice test from the Lernzettel. Printable page with an optional answer key.
 
+### 9) Vocabulaire 1 · Personen, Aussehen, Kleidung 👗
+https://htmlpreview.github.io/?https://github.com/malkozajche/french/blob/main/vocabulaire-1.html
+
+The textbook page: people, hair and eyes, clothes, and the book’s example sentences. Pictures, FR / slow FR / DE pronunciation, listen practice, a 12-question quiz, and a printable mixed test (8 words + 2 German→French sentences).
+
 ## Files
 
 - [`index.html`](index.html) — cute 15-word starter (unchanged vibe)
@@ -60,5 +65,6 @@ Nine short answers from Maya’s own worksheets, with pictures, a write-it-yours
 - [`english-london.html`](english-london.html) — English Unit 1 London vocab + printable test
 - [`rentree.html`](rentree.html) — Unité 1 La rentrée this-week vocab + printable test
 - [`geschichte.html`](geschichte.html) — Geschichte Klassenarbeit 16.11., pictures and practice test
+- [`vocabulaire-1.html`](vocabulaire-1.html) — Vocabulaire 1 people, looks, clothes, voice and test
 
 Works best in **Chrome, Edge, or Safari** (browser speech voices).

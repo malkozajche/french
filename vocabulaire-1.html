@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vocabulaire 1 · Personen, Aussehen, Kleidung — Maya</title>
+  <meta name="description" content="Vocabulaire 1: Personen beschreiben und Kleidung. Bilder, Aussprache FR/DE, Hörübung, Quiz und Druck-Test." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #243044;
+      --denim: #2f6fbf;
+      --denim-deep: #1e4f8c;
+      --coral: #e85d4c;
+      --coral-deep: #c43d2e;
+      --leaf: #2f9e6b;
+      --leaf-deep: #1f7a52;
+      --mango: #f0b429;
+      --blush: #f7d6c8;
+      --shadow: 0 12px 28px rgba(36, 48, 68, 0.14);
+      --font-display: "Baloo 2", "Trebuchet MS", sans-serif;
+      --font-body: "Nunito", "Trebuchet MS", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 90% 50% at 10% -10%, #ffe7c2 0%, transparent 50%),
+        radial-gradient(ellipse 70% 40% at 100% 0%, #d7e6ff 0%, transparent 46%),
+        linear-gradient(180deg, #f7fbff 0%, #fff6ef 55%, #eef4ff 100%);
+    }
+    .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .wrap { width: min(1080px, 94vw); margin: 0 auto; padding: 1rem 0 3rem; }
+    .top-nav { display: flex; flex-wrap: wrap; gap: 0.45rem; justify-content: space-between; }
+    .top-nav a {
+      font-weight: 800; text-decoration: none; color: var(--denim-deep);
+      background: rgba(255,255,255,0.82); padding: 0.4rem 0.85rem; border-radius: 999px;
+      border: 2px solid rgba(47, 111, 191, 0.25);
+    }
+    header.hero { text-align: center; padding: 0.4rem 0.2rem 0.7rem; }
+    .brand {
+      font-family: var(--font-display); font-size: clamp(1.9rem, 5.6vw, 3rem);
+      line-height: 1.05; color: #16325c;
+    }
+    .brand span {
+      display: block; margin-top: 0.25rem; font-size: 0.38em; letter-spacing: 0.04em;
+      text-transform: uppercase; color: var(--coral-deep);
+    }
+    .tagline { margin: 0.5rem auto 0; max-width: 40rem; font-weight: 700; color: #3d5270; }
+    .hero-row { display: flex; justify-content: center; gap: 0.6rem; margin-top: 0.7rem; }
+    .hero-row svg { width: 72px; height: 72px; background: white; border-radius: 18px; box-shadow: var(--shadow); }
+    .stats { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin-top: 0.75rem; }
+    .stat {
+      font-weight: 800; font-size: 0.82rem; background: white; border-radius: 999px;
+      padding: 0.32rem 0.75rem; box-shadow: var(--shadow); color: #24556a;
+    }
+    nav.tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; justify-content: center; margin: 0.95rem 0 1rem; }
+    .tab-btn, .speak-btn, .chip, .btn, .choice { font-family: var(--font-body); cursor: pointer; }
+    .tab-btn {
+      font-family: var(--font-display); font-size: 1.05rem; border: none;
+      padding: 0.55rem 1.05rem; border-radius: 999px;
+      background: rgba(255,255,255,0.78); color: var(--ink); box-shadow: 0 4px 0 rgba(36, 48, 68, 0.08);
+    }
+    .tab-btn.active { background: linear-gradient(180deg, #5b93e0, var(--denim-deep)); color: white; box-shadow: 0 5px 0 #16325c; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .howto, .rules {
+      background: rgba(255,255,255,0.94); border-radius: 18px; padding: 0.95rem 1.05rem;
+      margin: 0 auto 0.85rem; max-width: 820px; box-shadow: var(--shadow);
+    }
+    .howto h2, .rules h2 { font-family: var(--font-display); color: #16325c; font-size: 1.28rem; margin-bottom: 0.3rem; }
+    .howto ol, .rules ul { margin-left: 1.15rem; font-weight: 700; line-height: 1.45; }
+    .conj { width: 100%; border-collapse: collapse; margin-top: 0.55rem; background: #fff; border-radius: 12px; overflow: hidden; }
+    .conj th, .conj td { border: 1px solid rgba(36,48,68,0.1); padding: 0.35rem 0.45rem; text-align: left; font-weight: 800; font-size: 0.9rem; }
+    .conj th { background: #e7f0ff; }
+    .filter-row, .search-row { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin-bottom: 0.7rem; }
+    .chip { font-weight: 800; font-size: 0.8rem; border: none; border-radius: 999px; padding: 0.38rem 0.8rem; background: white; color: var(--ink); }
+    .chip.active { background: #16325c; color: white; }
+    #search {
+      width: min(440px, 92vw); font: inherit; font-weight: 700; padding: 0.65rem 1rem;
+      border-radius: 999px; border: 2px solid rgba(47, 111, 191, 0.3); background: white; outline: none;
+    }
+    .hint, .count-label, .voice-note, footer { text-align: center; font-weight: 700; color: #3d5270; margin-bottom: 0.7rem; }
+    .voice-note, footer { margin-top: 1rem; font-size: 0.9rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.85rem; }
+    .card {
+      background: white; border-radius: 18px; padding: 0.9rem 0.95rem 1rem;
+      box-shadow: var(--shadow); border: 3px solid rgba(255,255,255,0.95); position: relative;
+    }
+    .pic, .pic-lg svg, .hero-row svg { display: block; }
+    .pic { width: 84px; height: 84px; background: #fff7ef; border-radius: 18px; border: 2px solid rgba(36,48,68,0.06); margin-bottom: 0.35rem; }
+    .card .fr { font-family: var(--font-display); font-size: 1.28rem; color: #16325c; line-height: 1.15; padding-right: 4.2rem; }
+    .card .ipa { font-size: 0.84rem; color: #5a6d84; font-weight: 800; margin-top: 0.12rem; }
+    .badge {
+      position: absolute; top: 0.65rem; right: 0.65rem; font-size: 0.65rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.03em; padding: 0.22rem 0.45rem; border-radius: 999px;
+    }
+    .badge.people { background: #d7e6ff; color: #1e4f8c; }
+    .badge.look { background: #ffe7c2; color: #8a5a10; }
+    .badge.clothes { background: #d8f5e4; color: #1c6b3a; }
+    .badge.phrase { background: #ffd6dc; color: #a32a1d; }
+    .lang-row { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.5rem 0 0.4rem; }
+    .speak-btn { font-weight: 800; font-size: 0.75rem; border: none; border-radius: 999px; padding: 0.35rem 0.65rem; }
+    .speak-btn.fr-btn { background: #ffd4cc; color: #a32a1d; }
+    .speak-btn.slow-btn { background: #ffe2a8; color: #7a4a00; }
+    .speak-btn.de-btn { background: #d4e8ff; color: #1a4f7a; }
+    .speak-btn.ex-btn { background: #d8f5e0; color: #1c6b3a; }
+    .meta-line { font-size: 0.95rem; font-weight: 800; margin: 0.12rem 0; }
+    .ex-box {
+      margin-top: 0.5rem; padding: 0.5rem 0.6rem; border-radius: 12px;
+      background: #f4f8ff; border-left: 4px solid var(--denim); font-weight: 700; font-size: 0.9rem; line-height: 1.4;
+    }
+    .ex-box .de-ex { margin-top: 0.3rem; color: #3a5270; padding-top: 0.3rem; border-top: 1px dashed rgba(47,111,191,0.25); }
+    .note { margin-top: 0.4rem; font-size: 0.82rem; font-weight: 800; color: #8a3d4a; }
+    .stage {
+      background: white; border-radius: 22px; padding: 1.2rem 1.05rem 1.35rem;
+      box-shadow: var(--shadow); max-width: 680px; margin: 0 auto; text-align: center;
+    }
+    .pic-lg { width: 140px; height: 140px; margin: 0.4rem auto; background: #fff7ef; border-radius: 24px; }
+    .pic-lg svg { width: 140px; height: 140px; }
+    .progress-bar { height: 12px; background: rgba(36,48,68,0.08); border-radius: 999px; overflow: hidden; margin: 0.7rem 0 0.9rem; }
+    .progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--leaf), #7ed957); border-radius: 999px; }
+    .q-meta { font-weight: 800; color: #3d5270; }
+    .q-prompt { font-family: var(--font-display); font-size: clamp(1.25rem, 4vw, 1.75rem); color: #16325c; margin: 0.35rem 0; line-height: 1.2; white-space: pre-line; }
+    .choices { display: grid; gap: 0.5rem; margin-top: 0.8rem; }
+    .choice {
+      font-weight: 800; font-size: 1rem; padding: 0.8rem 0.85rem; border-radius: 14px;
+      border: 3px solid transparent; background: #f3f7fc; color: var(--ink); text-align: left;
+    }
+    .choice.correct { background: #d4f8de; border-color: var(--leaf); }
+    .choice.wrong { background: #ffe0db; border-color: var(--coral); }
+    .choice:disabled { cursor: default; }
+    .feedback { min-height: 1.4rem; margin-top: 0.7rem; font-weight: 800; }
+    .feedback.good { color: #1c6b3a; }
+    .feedback.bad { color: #a32a1d; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 0.9rem; }
+    .btn {
+      font-family: var(--font-display); font-size: 1.05rem; border: none; border-radius: 999px;
+      padding: 0.65rem 1.15rem; color: white;
+      background: linear-gradient(180deg, var(--leaf), var(--leaf-deep)); box-shadow: 0 4px 0 #145c3c;
+    }
+    .btn.secondary { background: linear-gradient(180deg, #5b93e0, var(--denim-deep)); box-shadow: 0 4px 0 #16325c; }
+    .btn.coral { background: linear-gradient(180deg, var(--coral), var(--coral-deep)); box-shadow: 0 4px 0 #9a2f22; }
+    .btn.mango { background: linear-gradient(180deg, #ffd56a, var(--mango)); box-shadow: 0 4px 0 #b8860b; color: #3a2a00; }
+    .listen-big {
+      width: 68px; height: 68px; border-radius: 50%; border: none; color: white; font-size: 1.6rem;
+      background: linear-gradient(180deg, var(--coral), var(--coral-deep)); box-shadow: 0 5px 0 #9a2f22;
+      margin: 0.4rem auto; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .score-big { font-family: var(--font-display); font-size: clamp(2.2rem, 7vw, 3.3rem); color: var(--coral-deep); }
+    .print-controls, .worksheet { background: white; border-radius: 16px; box-shadow: var(--shadow); }
+    .print-controls { max-width: 760px; margin: 0 auto 0.8rem; padding: 1rem; text-align: center; }
+    .print-controls h2 { font-family: var(--font-display); color: #16325c; }
+    .print-controls p { font-weight: 700; color: #3d5270; margin: 0.35rem 0 0.7rem; }
+    .worksheet { max-width: 780px; margin: 0 auto; padding: 1.15rem 1.2rem 1.4rem; color: #111; }
+    .worksheet h1, .ws-section-title, .answer-key h2 { font-family: var(--font-display); }
+    .worksheet-header { border-bottom: 2px solid #222; padding-bottom: 0.45rem; margin-bottom: 0.6rem; }
+    .ws-meta { display: flex; flex-wrap: wrap; gap: 1rem; font-weight: 800; margin: 0.45rem 0 0.6rem; }
+    .ws-meta span { border-bottom: 1px solid #999; min-width: 8rem; }
+    .ws-list { list-style: none; counter-reset: ws; }
+    .ws-item { counter-increment: ws; display: grid; grid-template-columns: 1.5rem 1fr; gap: 0.35rem; padding: 0.35rem 0; border-bottom: 1px dotted #ccc; font-weight: 800; }
+    .ws-item::before { content: counter(ws) "."; }
+    .write-line { display: block; margin-top: 0.25rem; border-bottom: 1.5px solid #333; height: 1.15rem; }
+    .dir-pill { display: inline-block; font-size: 0.68rem; font-weight: 800; padding: 0.1rem 0.4rem; border-radius: 999px; background: #dce9f8; margin-right: 0.3rem; }
+    .dir-pill.frde { background: #ffe2a8; }
+    .dir-pill.sent { background: #d8f5e0; }
+    .answer-key { margin-top: 1.2rem; padding-top: 0.8rem; border-top: 2px dashed #999; }
+    .answer-key ol { margin-left: 1.2rem; font-weight: 800; line-height: 1.45; }
+    :focus-visible { outline: 3px solid var(--denim); outline-offset: 2px; }
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: white !important; }
+      .top-nav, header.hero, nav.tabs, .howto, .rules, .filter-row, .search-row, .hint, .count-label,
+      .voice-note, footer, .print-controls, #panel-learn, #panel-practice, #panel-quiz { display: none !important; }
+      #panel-print { display: block !important; }
+      .worksheet { box-shadow: none; max-width: none; padding: 0; }
+      .answer-key { break-before: page; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-clip" viewBox="0 0 80 80"><rect x="14" y="28" width="52" height="36" rx="6" fill="#2a3142"/><rect x="22" y="36" width="28" height="18" rx="2" fill="#7eb6e8"/><circle cx="58" cy="46" r="5" fill="#e85d4c"/><path d="M18 28l10-12h28l8 12" fill="#f0c14a" stroke="#2a3142" stroke-width="2"/></symbol>
+    <symbol id="i-homme" viewBox="0 0 80 80"><circle cx="40" cy="32" r="14" fill="#f3c7a6" stroke="#2a3142" stroke-width="2"/><path d="M26 30c1-12 8-18 14-18s13 6 14 18" fill="#3a2a22"/><path d="M22 68c2-16 10-22 18-22s16 6 18 22" fill="#2f6fbf" stroke="#2a3142" stroke-width="2"/><circle cx="35" cy="32" r="1.6" fill="#2a3142"/><circle cx="45" cy="32" r="1.6" fill="#2a3142"/></symbol>
+    <symbol id="i-sourire" viewBox="0 0 80 80"><circle cx="40" cy="40" r="24" fill="#ffe08a" stroke="#2a3142" stroke-width="2.4"/><circle cx="32" cy="36" r="2.4" fill="#2a3142"/><circle cx="48" cy="36" r="2.4" fill="#2a3142"/><path d="M30 46c4 8 16 8 20 0" fill="none" stroke="#2a3142" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-decrire" viewBox="0 0 80 80"><rect x="12" y="16" width="40" height="32" rx="6" fill="#fff" stroke="#2a3142" stroke-width="2.4"/><path d="M20 28h24M20 36h16" stroke="#9bb" stroke-width="2"/><path d="M44 40l18 18-8 3-13-16z" fill="#f0b429" stroke="#2a3142" stroke-width="2"/></symbol>
+    <symbol id="i-personnage" viewBox="0 0 80 80"><circle cx="28" cy="28" r="10" fill="#f3c7a6" stroke="#2a3142" stroke-width="2"/><circle cx="52" cy="30" r="10" fill="#f3c7a6" stroke="#2a3142" stroke-width="2"/><path d="M14 64c2-12 8-16 14-16s12 4 14 16" fill="#e85d4c"/><path d="M38 64c2-12 8-16 14-16s12 4 14 16" fill="#2f6fbf"/></symbol>
+    <symbol id="i-femme" viewBox="0 0 80 80"><circle cx="40" cy="32" r="13" fill="#f3c7a6" stroke="#2a3142" stroke-width="2"/><path d="M24 36c2-18 10-26 16-26s14 8 16 26c6 6 8 16 4 28H22c-2-12 0-20 2-28z" fill="#5c3a2e"/><path d="M24 66c4-14 10-18 16-18s12 4 16 18" fill="#e07aa0" stroke="#2a3142" stroke-width="2"/><circle cx="35" cy="32" r="1.5" fill="#2a3142"/><circle cx="45" cy="32" r="1.5" fill="#2a3142"/></symbol>
+    <symbol id="i-court" viewBox="0 0 80 80"><circle cx="40" cy="42" r="16" fill="#f3c7a6" stroke="#2a3142" stroke-width="2"/><path d="M24 40c2-14 10-20 16-20s14 6 16 20" fill="#3a2a22"/><circle cx="34" cy="42" r="1.7" fill="#2a3142"/><circle cx="46" cy="42" r="1.7" fill="#2a3142"/></symbol>
+    <symbol id="i-brun" viewBox="0 0 80 80"><circle cx="40" cy="44" r="15" fill="#f3c7a6" stroke="#2a3142" stroke-width="2"/><path d="M22 46c0-20 8-30 18-30s18 10 18 30c4 4 6 12 2 20H24c-4-8-2-16-2-20z" fill="#5c3a2e"/><circle cx="34" cy="44" r="1.6" fill="#2a3142"/><circle cx="46" cy="44" r="1.6" fill="#2a3142"/></symbol>
+    <symbol id="i-blond" viewBox="0 0 80 80"><circle cx="40" cy="44" r="15" fill="#f3c7a6" stroke="#2a3142" stroke-width="2"/><path d="M22 46c0-20 8-30 18-30s18 10 18 30c4 4 6 12 2 20H24c-4-8-2-16-2-20z" fill="#f0c14a"/><circle cx="34" cy="44" r="1.6" fill="#2a3142"/><circle cx="46" cy="44" r="1.6" fill="#2a3142"/></symbol>
+    <symbol id="i-roux" viewBox="0 0 80 80"><circle cx="40" cy="44" r="15" fill="#f3c7a6" stroke="#2a3142" stroke-width="2"/><path d="M22 46c0-20 8-30 18-30s18 10 18 30c4 4 6 12 2 20H24c-4-8-2-16-2-20z" fill="#e06a2f"/><circle cx="34" cy="44" r="1.6" fill="#2a3142"/><circle cx="46" cy="44" r="1.6" fill="#2a3142"/></symbol>
+    <symbol id="i-yeux" viewBox="0 0 80 80"><ellipse cx="26" cy="40" rx="14" ry="10" fill="#fff" stroke="#2a3142" stroke-width="2.2"/><ellipse cx="54" cy="40" rx="14" ry="10" fill="#fff" stroke="#2a3142" stroke-width="2.2"/><circle cx="26" cy="40" r="5" fill="#3d7ec4"/><circle cx="54" cy="40" r="5" fill="#3d7ec4"/><circle cx="26" cy="40" r="2" fill="#2a3142"/><circle cx="54" cy="40" r="2" fill="#2a3142"/></symbol>
+    <symbol id="i-marron" viewBox="0 0 80 80"><ellipse cx="26" cy="40" rx="14" ry="10" fill="#fff" stroke="#2a3142" stroke-width="2.2"/><ellipse cx="54" cy="40" rx="14" ry="10" fill="#fff" stroke="#2a3142" stroke-width="2.2"/><circle cx="26" cy="40" r="5" fill="#6b3f24"/><circle cx="54" cy="40" r="5" fill="#6b3f24"/><circle cx="26" cy="40" r="2" fill="#2a3142"/><circle cx="54" cy="40" r="2" fill="#2a3142"/></symbol>
+    <symbol id="i-porter" viewBox="0 0 80 80"><circle cx="30" cy="24" r="9" fill="#f3c7a6" stroke="#2a3142" stroke-width="2"/><path d="M18 62c2-14 8-18 12-18s10 4 12 18" fill="#2f6fbf"/><path d="M40 34h22v28H46" fill="#f4f7fb" stroke="#2a3142" stroke-width="2"/><path d="M46 42h10M46 50h10" stroke="#2a3142" stroke-width="1.6"/></symbol>
+    <symbol id="i-jupe" viewBox="0 0 80 80"><path d="M28 18h24l8 46H20z" fill="#e07aa0" stroke="#2a3142" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chemisier" viewBox="0 0 80 80"><path d="M22 24l18-8 18 8-6 10v32H28V34z" fill="#fff" stroke="#2a3142" stroke-width="2.4"/><path d="M40 20v42" stroke="#e07aa0" stroke-width="2"/><circle cx="40" cy="32" r="1.5" fill="#e07aa0"/><circle cx="40" cy="40" r="1.5" fill="#e07aa0"/></symbol>
+    <symbol id="i-chemise" viewBox="0 0 80 80"><path d="M20 26l20-10 20 10-6 8v34H26V34z" fill="#f4f7fb" stroke="#2a3142" stroke-width="2.4"/><path d="M40 20v44" stroke="#2f6fbf" stroke-width="2"/><circle cx="40" cy="32" r="1.6" fill="#2a3142"/><circle cx="40" cy="40" r="1.6" fill="#2a3142"/><circle cx="40" cy="48" r="1.6" fill="#2a3142"/></symbol>
+    <symbol id="i-pull" viewBox="0 0 80 80"><path d="M24 30c4-8 10-12 16-12s12 4 16 12l10 8-8 8-6-4v24H28V42l-6 4-8-8z" fill="#2f9e6b" stroke="#2a3142" stroke-width="2.2"/><path d="M34 22c2 6 10 6 12 0" fill="none" stroke="#2a3142" stroke-width="2"/></symbol>
+    <symbol id="i-veste" viewBox="0 0 80 80"><path d="M22 24l18-8 18 8v40H22z" fill="#2a3142"/><path d="M40 18v46" stroke="#f0c14a" stroke-width="3"/><path d="M28 34h6M46 34h6" stroke="#f0c14a" stroke-width="2"/></symbol>
+    <symbol id="i-robe" viewBox="0 0 80 80"><path d="M30 16h20l6 14-8 6 10 32H22L32 36l-8-6z" fill="#7a4ea3" stroke="#2a3142" stroke-width="2.2"/></symbol>
+    <symbol id="i-jean" viewBox="0 0 80 80"><path d="M24 18h32v18L50 64H42L40 40 38 64H30L24 36z" fill="#2f6fbf" stroke="#2a3142" stroke-width="2.2"/><path d="M28 26h8M44 26h8" stroke="#f0c14a" stroke-width="2"/></symbol>
+    <symbol id="i-anorak" viewBox="0 0 80 80"><path d="M18 36c6-16 14-20 22-20s16 4 22 20v28H18z" fill="#e06a2f" stroke="#2a3142" stroke-width="2.2"/><path d="M28 22c4 8 20 8 24 0" fill="#f0c14a" stroke="#2a3142" stroke-width="2"/><path d="M40 34v24" stroke="#2a3142" stroke-width="2"/></symbol>
+    <symbol id="i-masque" viewBox="0 0 80 80"><path d="M16 34c8-8 40-8 48 0v14c-8 12-40 12-48 0z" fill="#d9e3ee" stroke="#2a3142" stroke-width="2.4"/><path d="M16 40H8M64 40h8" stroke="#2a3142" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-casquette" viewBox="0 0 80 80"><path d="M18 40c2-16 12-22 22-22s20 6 22 22" fill="#e85d4c" stroke="#2a3142" stroke-width="2.2"/><path d="M16 40h36c6 0 12 3 14 8H22z" fill="#c43d2e" stroke="#2a3142" stroke-width="2"/></symbol>
+    <symbol id="i-pantalon" viewBox="0 0 80 80"><path d="M22 16h36v16L52 66h-8L40 40 36 66h-8L22 32z" fill="#3d4d63" stroke="#2a3142" stroke-width="2.2"/></symbol>
+    <symbol id="i-short" viewBox="0 0 80 80"><path d="M20 24h40v14L50 58h-8L40 42 38 58h-8L20 38z" fill="#2f9e6b" stroke="#2a3142" stroke-width="2.2"/></symbol>
+    <symbol id="i-maillot" viewBox="0 0 80 80"><path d="M26 18h28l6 10-8 6v28H28V34l-8-6z" fill="#3d7ec4" stroke="#2a3142" stroke-width="2.2"/><path d="M32 18c2 8 14 8 16 0" fill="none" stroke="#2a3142" stroke-width="2"/></symbol>
+    <symbol id="i-baskets" viewBox="0 0 80 80"><path d="M12 48c8-10 16-8 22-2l8 4c10 2 18 6 22 12H16c0-6 0-10-4-14z" fill="#fff" stroke="#2a3142" stroke-width="2.2"/><path d="M18 46c6 2 14 2 20-2M34 50h16" stroke="#e85d4c" stroke-width="2"/><path d="M48 36c6-8 14-6 16 2" fill="none" stroke="#2a3142" stroke-width="2"/></symbol>
+    <symbol id="i-chaussettes" viewBox="0 0 80 80"><path d="M24 14h12v34l-10 12c-8 4-16-2-12-12z" fill="#f0c14a" stroke="#2a3142" stroke-width="2"/><path d="M42 14h12v34l-10 12c-8 4-16-2-12-12z" fill="#e07aa0" stroke="#2a3142" stroke-width="2"/></symbol>
+    <symbol id="i-tshirt" viewBox="0 0 80 80"><path d="M22 24l18-8 18 8-8 10v28H30V34z" fill="#7ed957" stroke="#2a3142" stroke-width="2.2"/></symbol>
+    <symbol id="i-sweat" viewBox="0 0 80 80"><path d="M16 30l16-8c2 6 14 6 16 0l16 8-6 8v26H22V38z" fill="#6a7d92" stroke="#2a3142" stroke-width="2.2"/><path d="M30 26h20" stroke="#2a3142" stroke-width="2"/><path d="M22 62h36" stroke="#f0c14a" stroke-width="3"/></symbol>
+    <symbol id="i-chaussures" viewBox="0 0 80 80"><path d="M10 50c6-6 14-6 18 0h8c2-8 10-10 16-6 8 2 16 6 18 12H14c-2-2-4-4-4-6z" fill="#2a3142"/><path d="M46 44c6-6 14-4 16 2" fill="none" stroke="#f0c14a" stroke-width="2"/></symbol>
+  </svg>
+
+  <div class="wrap">
+    <div class="top-nav">
+      <a href="index.html">← Mayas Seiten</a>
+      <a href="vocabulaire-6.html">Vocabulaire 6 →</a>
+    </div>
+    <header class="hero">
+      <h1 class="brand">Vocabulaire 1<span>Personen, Aussehen, Kleidung</span></h1>
+      <p class="tagline">Bilder aus der Buchseite, französisch und deutsch vorlesen, dann hören, Quiz und einen Druck-Test.</p>
+      <div class="hero-row" aria-hidden="true">
+        <svg viewBox="0 0 80 80"><use href="#i-blond"></use></svg>
+        <svg viewBox="0 0 80 80"><use href="#i-yeux"></use></svg>
+        <svg viewBox="0 0 80 80"><use href="#i-robe"></use></svg>
+        <svg viewBox="0 0 80 80"><use href="#i-baskets"></use></svg>
+      </div>
+      <div class="stats">
+        <span class="stat" id="stat-total">0</span>
+        <span class="stat">🔊 FR · langsam · DE · Satz</span>
+        <span class="stat">⭐ Quiz mit Bildern</span>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="learn" type="button">📚 Lernen</button>
+      <button class="tab-btn" data-tab="practice" type="button">🎧 Hören</button>
+      <button class="tab-btn" data-tab="quiz" type="button">⭐ Quiz</button>
+      <button class="tab-btn" data-tab="print" type="button">🖨️ Test</button>
+    </nav>
+
+    <section id="panel-learn" class="panel active">
+      <div class="rules">
+        <h2>Drei Dinge von der Buchseite</h2>
+        <ul>
+          <li><strong>décrire</strong> geht wie <strong>écrire</strong>: je décris, tu décris, il/elle décrit, nous décrivons, vous décrivez, ils/elles décrivent.</li>
+          <li>Bei Körperteilen immer der bestimmte Artikel: <em>Elle a les cheveux courts. Elle a les yeux bleus.</em></li>
+          <li><strong>marron</strong> bleibt immer <strong>marron</strong>. <strong>un masque</strong> ist maskulin. <strong>des baskets, des chaussettes, des chaussures</strong> sind weiblich.</li>
+        </ul>
+        <table class="conj">
+          <tr><th>je décris</th><th>tu décris</th><th>il/elle décrit</th></tr>
+          <tr><td>nous décrivons</td><td>vous décrivez</td><td>ils/elles décrivent</td></tr>
+        </table>
+      </div>
+      <div class="search-row">
+        <input id="search" type="search" placeholder="Französisch oder Deutsch suchen…" autocomplete="off" />
+      </div>
+      <div class="filter-row" id="filters"></div>
+      <p class="count-label" id="count-label"></p>
+      <div class="grid" id="grid"></div>
+      <p class="voice-note" id="voice-status">Stimmen werden geladen…</p>
+    </section>
+
+    <section id="panel-practice" class="panel">
+      <div class="stage">
+        <p class="q-meta" id="practice-meta">Hören und wählen</p>
+        <div class="progress-bar"><div class="progress-fill" id="practice-progress"></div></div>
+        <div class="pic-lg" id="practice-pic"></div>
+        <button class="listen-big" id="practice-listen" type="button" aria-label="Französisch hören">🔊</button>
+        <p class="q-prompt" id="practice-prompt">Was bedeutet das?</p>
+        <div class="choices" id="practice-choices"></div>
+        <p class="feedback" id="practice-feedback"></p>
+        <div class="cta-row">
+          <button class="btn secondary" id="practice-next" type="button">Weiter →</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-quiz" class="panel">
+      <div class="stage" id="quiz-stage">
+        <div id="quiz-intro">
+          <p class="q-meta">Quiz · Bilder, Wörter, Sätze</p>
+          <p class="q-prompt">12 Fragen, beide Richtungen</p>
+          <div class="cta-row"><button class="btn mango" id="quiz-start" type="button">Quiz starten</button></div>
+        </div>
+        <div class="progress-bar" id="quiz-bar-wrap" style="display:none"><div class="progress-fill" id="quiz-progress"></div></div>
+        <p class="q-meta" id="quiz-meta" style="display:none"></p>
+        <div class="pic-lg" id="quiz-pic" style="display:none"></div>
+        <p class="q-prompt" id="quiz-prompt" style="display:none"></p>
+        <button class="listen-big" id="quiz-listen" type="button" style="display:none" aria-label="Französisch hören">🔊</button>
+        <div class="choices" id="quiz-choices" style="display:none"></div>
+        <p class="feedback" id="quiz-feedback"></p>
+        <div id="quiz-end" style="display:none">
+          <p class="score-big" id="quiz-score"></p>
+          <div class="cta-row"><button class="btn" id="quiz-again" type="button">Nochmal</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-print" class="panel">
+      <div class="print-controls">
+        <h2>Druck-Test</h2>
+        <p>8 Wörter gemischt DE ↔ FR und 2 Sätze Deutsch → Französisch. Lösungen auf Seite 2.</p>
+        <div class="cta-row">
+          <button class="btn mango" id="ws-generate" type="button">Neuen Test</button>
+          <button class="btn coral" id="ws-print" type="button">Drucken</button>
+        </div>
+      </div>
+      <div id="worksheet" class="worksheet"></div>
+    </section>
+    <footer>Vocabulaire 1 · Beschreib die Leute, die Haare, die Augen und die Kleidung.</footer>
+  </div>
+
+  <script>
+    const VOCAB = [
+      { id: "clip", cat: "people", icon: "i-clip", fr: "un clip", ipa: "[œ̃ klip]", de: "ein Videoclip",
+        ex: "La classe va enregistrer un clip vidéo.", exDe: "Die Klasse wird einen Videoclip aufnehmen." },
+      { id: "homme", cat: "people", icon: "i-homme", fr: "un homme", ipa: "[œ̃ nɔm]", de: "ein Mann",
+        ex: "Qui est l'homme là-bas ? — C'est le père de Hakim.", exDe: "Wer ist der Mann dort? — Das ist Hakims Vater." },
+      { id: "sourire", cat: "people", icon: "i-sourire", fr: "le sourire", ipa: "[lə suʁiʁ]", de: "das Lächeln",
+        ex: "Elle a un beau sourire.", exDe: "Sie hat ein schönes Lächeln." },
+      { id: "decrire", cat: "people", icon: "i-decrire", fr: "décrire qn / qc", ipa: "[dekʁiʁ]", de: "jdn. / etw. beschreiben",
+        ex: "Décrivez l'image.", exDe: "Beschreibt das Bild.",
+        note: "Wie écrire: je décris, tu décris, il décrit, nous décrivons, vous décrivez, ils décrivent." },
+      { id: "personnage", cat: "people", icon: "i-personnage", fr: "un personnage", ipa: "[œ̃ pɛʁsɔnaʒ]", de: "eine Figur, eine Persönlichkeit",
+        ex: "les personnages d'une histoire", exDe: "die Figuren einer Geschichte" },
+      { id: "femme", cat: "people", icon: "i-femme", fr: "une femme", ipa: "[yn fam]", de: "eine Frau",
+        ex: "C'est une femme sympa.", exDe: "Es ist eine nette Frau." },
+
+      { id: "court", cat: "look", icon: "i-court", fr: "court / courte", ipa: "[kuʁ / kuʁt]", de: "kurz",
+        ex: "Elle a les cheveux courts.", exDe: "Sie hat kurze Haare.",
+        note: "Bei Körperteilen immer les: les cheveux, les yeux." },
+      { id: "brun", cat: "look", icon: "i-brun", fr: "brun / brune", ipa: "[bʁœ̃ / bʁyn]", de: "braun (Haare)",
+        ex: "Elle a les cheveux bruns.", exDe: "Sie hat braune Haare.",
+        note: "Im Buch steht „braun“. Für Haare — marron ist für Augen." },
+      { id: "blond", cat: "look", icon: "i-blond", fr: "blond / blonde", ipa: "[blɔ̃ / blɔ̃d]", de: "blond",
+        ex: "Elle n'est pas blonde.", exDe: "Sie ist nicht blond." },
+      { id: "roux", cat: "look", icon: "i-roux", fr: "roux / rousse", ipa: "[ʁu / ʁus]", de: "rothaarig",
+        ex: "Elle est rousse.", exDe: "Sie ist rothaarig." },
+      { id: "yeux", cat: "look", icon: "i-yeux", fr: "un œil / des yeux", ipa: "[œ̃ nœj / de zjø]", de: "ein Auge / Augen",
+        ex: "Elle a les yeux bleus.", exDe: "Sie hat blaue Augen.",
+        note: "Immer mit Artikel: les yeux bleus." },
+      { id: "marron", cat: "look", icon: "i-marron", fr: "marron", ipa: "[maʁɔ̃]", de: "braun (für Augen)",
+        ex: "Il a les yeux marron.", exDe: "Er hat braune Augen.",
+        note: "marron ist unveränderlich: les yeux marron, nicht marrons." },
+      { id: "porter", cat: "look", icon: "i-porter", fr: "porter qc", ipa: "[pɔʁte]", de: "etwas tragen",
+        ex: "M. Bensoussan porte un pantalon bleu.", exDe: "Herr Bensoussan trägt eine blaue Hose." },
+
+      { id: "jupe", cat: "clothes", icon: "i-jupe", fr: "une jupe", ipa: "[yn ʒyp]", de: "ein Rock",
+        ex: "Elle est jolie, ta jupe !", exDe: "Der ist aber hübsch, dein Rock!" },
+      { id: "chemisier", cat: "clothes", icon: "i-chemisier", fr: "un chemisier", ipa: "[œ̃ ʃəmizje]", de: "eine Bluse",
+        ex: "Elle porte un chemisier blanc.", exDe: "Sie trägt eine weiße Bluse." },
+      { id: "chemise", cat: "clothes", icon: "i-chemise", fr: "une chemise", ipa: "[yn ʃəmiz]", de: "ein Hemd",
+        ex: "une chemise blanche", exDe: "ein weißes Hemd" },
+      { id: "pull", cat: "clothes", icon: "i-pull", fr: "un pull", ipa: "[œ̃ pyl]", de: "ein Pulli",
+        ex: "Je mets un pull.", exDe: "Ich ziehe einen Pulli an." },
+      { id: "veste", cat: "clothes", icon: "i-veste", fr: "une veste", ipa: "[yn vɛst]", de: "eine Jacke",
+        ex: "N'oublie pas ta veste !", exDe: "Vergiss deine Jacke nicht!" },
+      { id: "robe", cat: "clothes", icon: "i-robe", fr: "une robe", ipa: "[yn ʁɔb]", de: "ein Kleid",
+        ex: "Elle porte une robe noire.", exDe: "Sie trägt ein schwarzes Kleid." },
+      { id: "jean", cat: "clothes", icon: "i-jean", fr: "un jean", ipa: "[œ̃ dʒin]", de: "eine Jeans",
+        ex: "Il porte un jean.", exDe: "Er trägt eine Jeans." },
+      { id: "anorak", cat: "clothes", icon: "i-anorak", fr: "un anorak", ipa: "[œ̃ nanɔʁak]", de: "ein Anorak",
+        ex: "Prends ton anorak, il pleut.", exDe: "Nimm deinen Anorak, es regnet." },
+      { id: "masque", cat: "clothes", icon: "i-masque", fr: "un masque", ipa: "[œ̃ mask]", de: "eine Maske",
+        ex: "Il porte un masque.", exDe: "Er trägt eine Maske.",
+        note: "Im Französischen maskulin: un masque." },
+      { id: "casquette", cat: "clothes", icon: "i-casquette", fr: "une casquette", ipa: "[yn kaskɛt]", de: "eine Schirmmütze",
+        ex: "Il porte une casquette bleue.", exDe: "Er trägt eine blaue Schirmmütze.",
+        note: "Im Buch steht kurz „Mütze“. Eine casquette hat einen Schirm. Eine Mütze ohne Schirm ist un bonnet." },
+      { id: "pantalon", cat: "clothes", icon: "i-pantalon", fr: "un pantalon", ipa: "[œ̃ pɑ̃talɔ̃]", de: "eine Hose",
+        ex: "M. Bensoussan porte un pantalon bleu.", exDe: "Herr Bensoussan trägt eine blaue Hose." },
+      { id: "short", cat: "clothes", icon: "i-short", fr: "un short", ipa: "[œ̃ ʃɔʁt]", de: "Shorts, kurze Hosen",
+        ex: "En été, je porte un short.", exDe: "Im Sommer trage ich kurze Hosen." },
+      { id: "maillot", cat: "clothes", icon: "i-maillot", fr: "un maillot de bain", ipa: "[œ̃ majo də bɛ̃]", de: "eine Badehose, ein Badeanzug",
+        ex: "Où est mon maillot de bain ?", exDe: "Wo ist meine Badehose?" },
+      { id: "baskets", cat: "clothes", icon: "i-baskets", fr: "des baskets (f.)", ipa: "[de baskɛt]", de: "Turnschuhe",
+        ex: "Elle porte des baskets.", exDe: "Sie trägt Turnschuhe.",
+        note: "weiblich, auch im Plural: des baskets." },
+      { id: "chaussettes", cat: "clothes", icon: "i-chaussettes", fr: "des chaussettes (f.)", ipa: "[de ʃosɛt]", de: "Socken",
+        ex: "Je mets des chaussettes.", exDe: "Ich ziehe Socken an.",
+        note: "weiblich: des chaussettes." },
+      { id: "tshirt", cat: "clothes", icon: "i-tshirt", fr: "un t-shirt", ipa: "[œ̃ tiʃœʁt]", de: "ein T-Shirt",
+        ex: "Il porte un t-shirt vert.", exDe: "Er trägt ein grünes T-Shirt." },
+      { id: "sweat", cat: "clothes", icon: "i-sweat", fr: "un sweat-shirt", ipa: "[œ̃ switʃœʁt]", de: "ein Sweatshirt",
+        ex: "Je mets un sweat-shirt.", exDe: "Ich ziehe ein Sweatshirt an." },
+      { id: "chaussures", cat: "clothes", icon: "i-chaussures", fr: "des chaussures (f.)", ipa: "[de ʃosyʁ]", de: "Schuhe",
+        ex: "Où sont tes chaussures ?", exDe: "Wo sind deine Schuhe?",
+        note: "weiblich: des chaussures." },
+
+      { id: "ph-courts", cat: "phrase", icon: "i-court", fr: "Elle a les cheveux courts.", ipa: "[ɛl a le ʃəvø kuʁ]", de: "Sie hat kurze Haare.",
+        ex: "Elle a les cheveux courts.", exDe: "Sie hat kurze Haare.",
+        note: "les cheveux — bestimmter Artikel." },
+      { id: "ph-bruns", cat: "phrase", icon: "i-brun", fr: "Elle a les cheveux bruns.", ipa: "[ɛl a le ʃəvø bʁœ̃]", de: "Sie hat braune Haare.",
+        ex: "Elle a les cheveux bruns.", exDe: "Sie hat braune Haare." },
+      { id: "ph-blonde", cat: "phrase", icon: "i-blond", fr: "Elle n'est pas blonde.", ipa: "[ɛl nɛ pa blɔ̃d]", de: "Sie ist nicht blond.",
+        ex: "Elle n'est pas blonde.", exDe: "Sie ist nicht blond." },
+      { id: "ph-rousse", cat: "phrase", icon: "i-roux", fr: "Elle est rousse.", ipa: "[ɛl ɛ ʁus]", de: "Sie ist rothaarig.",
+        ex: "Elle est rousse.", exDe: "Sie ist rothaarig." },
+      { id: "ph-bleus", cat: "phrase", icon: "i-yeux", fr: "Elle a les yeux bleus.", ipa: "[ɛl a le zjø blø]", de: "Sie hat blaue Augen.",
+        ex: "Elle a les yeux bleus.", exDe: "Sie hat blaue Augen." },
+      { id: "ph-marron", cat: "phrase", icon: "i-marron", fr: "Il a les yeux marron.", ipa: "[il a le zjø maʁɔ̃]", de: "Er hat braune Augen.",
+        ex: "Il a les yeux marron.", exDe: "Er hat braune Augen.",
+        note: "Nicht: marrons." },
+      { id: "ph-jupe", cat: "phrase", icon: "i-jupe", fr: "Elle est jolie, ta jupe !", ipa: "[ɛl ɛ ʒɔli ta ʒyp]", de: "Der ist aber hübsch, dein Rock!",
+        ex: "Elle est jolie, ta jupe !", exDe: "Der ist aber hübsch, dein Rock!" },
+      { id: "ph-pull", cat: "phrase", icon: "i-pull", fr: "Je mets un pull.", ipa: "[ʒə mɛ œ̃ pyl]", de: "Ich ziehe einen Pulli an.",
+        ex: "Je mets un pull.", exDe: "Ich ziehe einen Pulli an." },
+      { id: "ph-veste", cat: "phrase", icon: "i-veste", fr: "N'oublie pas ta veste !", ipa: "[nubli pa ta vɛst]", de: "Vergiss deine Jacke nicht!",
+        ex: "N'oublie pas ta veste !", exDe: "Vergiss deine Jacke nicht!" }
+    ];
+
+    const CATS = [
+      { id: "all", label: "Alles" },
+      { id: "people", label: "Personen" },
+      { id: "look", label: "Aussehen" },
+      { id: "clothes", label: "Kleidung" },
+      { id: "phrase", label: "Sätze" }
+    ];
+    const CAT_LABEL = { people: "Personen", look: "Aussehen", clothes: "Kleidung", phrase: "Satz" };
+
+    let filter = "all";
+    let search = "";
+    let voices = [];
+
+    function loadVoices() {
+      voices = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+      const el = document.getElementById("voice-status");
+      if (!window.speechSynthesis) { el.textContent = "Vorlesen geht in Chrome, Edge oder Safari."; return; }
+      const fr = pickVoice("fr");
+      const de = pickVoice("de");
+      el.textContent = voices.length
+        ? `Bereit · FR: ${fr ? fr.name : "Standard"} · DE: ${de ? de.name : "Standard"}`
+        : "Einmal auf einen Lautsprecher tippen, dann kommen die Stimmen.";
+    }
+    if (window.speechSynthesis) {
+      loadVoices();
+      speechSynthesis.onvoiceschanged = loadVoices;
+    } else loadVoices();
+
+    function pickVoice(prefix) {
+      const list = voices.filter(v => v.lang.toLowerCase().startsWith(prefix));
+      if (!list.length) return null;
+      const rank = (name) => /google|natural|premium|neural|thomas|amelie|amélie|marie|paul|anna|helena/i.test(name) ? 2 : 1;
+      return [...list].sort((a, b) => rank(b.name) - rank(a.name))[0];
+    }
+    function speak(text, lang, slow) {
+      if (!window.speechSynthesis || !text) return;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = lang === "de" ? "de-DE" : "fr-FR";
+      const voice = pickVoice(lang === "de" ? "de" : "fr");
+      if (voice) u.voice = voice;
+      u.rate = lang === "fr" ? (slow ? 0.62 : 0.84) : 0.92;
+      speechSynthesis.speak(u);
+    }
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    function pic(id, cls) {
+      return `<svg class="${cls || "pic"}" viewBox="0 0 80 80" aria-hidden="true"><use href="#${id}"></use></svg>`;
+    }
+    function poolFor(item) {
+      return VOCAB.filter(v => v.cat === "phrase" === (item.cat === "phrase") && v.id !== item.id);
+    }
+    function filtered() {
+      const q = search.trim().toLowerCase();
+      return VOCAB.filter(v => {
+        if (filter !== "all" && v.cat !== filter) return false;
+        if (!q) return true;
+        return (v.fr + " " + v.de + " " + v.ex + " " + v.exDe).toLowerCase().includes(q);
+      });
+    }
+    function renderFilters() {
+      document.getElementById("filters").innerHTML = CATS.map(c =>
+        `<button type="button" class="chip ${filter === c.id ? "active" : ""}" data-cat="${c.id}">${c.label}</button>`
+      ).join("");
+    }
+    function renderGrid() {
+      const list = filtered();
+      document.getElementById("stat-total").textContent = VOCAB.length + " Karten";
+      document.getElementById("count-label").textContent = list.length + " von " + VOCAB.length;
+      document.getElementById("grid").innerHTML = list.map(v => `
+        <article class="card">
+          <span class="badge ${v.cat}">${CAT_LABEL[v.cat]}</span>
+          ${pic(v.icon)}
+          <div class="fr">${esc(v.fr)}</div>
+          <div class="ipa">${esc(v.ipa)}</div>
+          <div class="lang-row">
+            <button type="button" class="speak-btn fr-btn" data-speak="fr" data-text="${esc(v.fr)}">🔊 FR</button>
+            <button type="button" class="speak-btn slow-btn" data-speak="fr" data-slow="1" data-text="${esc(v.fr)}">🐢 langsam</button>
+            <button type="button" class="speak-btn de-btn" data-speak="de" data-text="${esc(v.de)}">🔊 DE</button>
+            <button type="button" class="speak-btn ex-btn" data-speak="fr" data-text="${esc(v.ex)}">📗 Satz</button>
+          </div>
+          <div class="meta-line">${esc(v.de)}</div>
+          <div class="ex-box">
+            <div>${esc(v.ex)}</div>
+            <div class="de-ex">${esc(v.exDe)}
+              <button type="button" class="speak-btn de-btn" data-speak="de" data-text="${esc(v.exDe)}">🔊</button>
+            </div>
+          </div>
+          ${v.note ? `<div class="note">${esc(v.note)}</div>` : ""}
+        </article>`).join("");
+    }
+
+    document.getElementById("filters").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-cat]");
+      if (!b) return;
+      filter = b.dataset.cat;
+      renderFilters();
+      renderGrid();
+    });
+    document.getElementById("search").addEventListener("input", (e) => { search = e.target.value; renderGrid(); });
+    document.getElementById("grid").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-speak]");
+      if (!btn) return;
+      speak(btn.dataset.text, btn.dataset.speak, btn.dataset.slow === "1");
+    });
+
+    let practiceSpeakTimer = 0;
+    let quizSpeakTimer = 0;
+    let quizAdvanceTimer = 0;
+    let quizNeedsAdvance = false;
+    function stopSpeak() {
+      clearTimeout(practiceSpeakTimer);
+      clearTimeout(quizSpeakTimer);
+      if (window.speechSynthesis) speechSynthesis.cancel();
+    }
+    function advanceQuiz() {
+      if (!quizNeedsAdvance || !document.getElementById("panel-quiz").classList.contains("active")) return;
+      quizNeedsAdvance = false;
+      clearTimeout(quizAdvanceTimer);
+      quizIdx++;
+      showQuiz();
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const wasQuiz = document.getElementById("panel-quiz").classList.contains("active");
+        stopSpeak();
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+        if (btn.dataset.tab === "practice") startPractice();
+        if (btn.dataset.tab === "print" && !document.getElementById("worksheet").dataset.ready) generateWorksheet();
+        if (btn.dataset.tab === "quiz" && !wasQuiz) advanceQuiz();
+      });
+    });
+
+    let practiceList = [];
+    let practiceIdx = 0;
+    function startPractice() {
+      practiceList = shuffle(VOCAB.filter(v => v.cat !== "phrase")).slice(0, 10);
+      practiceIdx = 0;
+      showPractice();
+    }
+    function showPractice() {
+      stopSpeak();
+      const item = practiceList[practiceIdx];
+      if (!item) return;
+      document.getElementById("practice-meta").textContent = `Wort ${practiceIdx + 1} von ${practiceList.length}`;
+      document.getElementById("practice-progress").style.width = `${(practiceIdx / practiceList.length) * 100}%`;
+      document.getElementById("practice-pic").innerHTML = pic(item.icon, "");
+      document.getElementById("practice-prompt").textContent = "Was bedeutet das Französische?";
+      document.getElementById("practice-feedback").textContent = "";
+      document.getElementById("practice-feedback").className = "feedback";
+      const opts = shuffle([item, ...shuffle(poolFor(item)).slice(0, 2)]);
+      document.getElementById("practice-choices").innerHTML = opts.map(o =>
+        `<button type="button" class="choice" data-id="${o.id}">${esc(o.de)}</button>`
+      ).join("");
+      const play = () => speak(item.fr, "fr", true);
+      document.getElementById("practice-listen").onclick = play;
+      practiceSpeakTimer = setTimeout(play, 180);
+      document.getElementById("practice-choices").onclick = (e) => {
+        const b = e.target.closest(".choice");
+        if (!b || b.disabled) return;
+        document.querySelectorAll("#practice-choices .choice").forEach(c => {
+          c.disabled = true;
+          if (c.dataset.id === item.id) c.classList.add("correct");
+        });
+        const fb = document.getElementById("practice-feedback");
+        if (b.dataset.id === item.id) {
+          fb.textContent = "Oui ! " + item.fr;
+          fb.className = "feedback good";
+        } else {
+          b.classList.add("wrong");
+          fb.textContent = item.fr + " = " + item.de;
+          fb.className = "feedback bad";
+        }
+      };
+    }
+    document.getElementById("practice-next").onclick = () => {
+      practiceIdx++;
+      if (practiceIdx >= practiceList.length) startPractice();
+      else showPractice();
+    };
+
+    let quizItems = [];
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizRound = 0;
+    function startQuiz() {
+      quizRound++;
+      quizNeedsAdvance = false;
+      clearTimeout(quizAdvanceTimer);
+      const words = shuffle(VOCAB.filter(v => v.cat !== "phrase"));
+      const phrases = shuffle(VOCAB.filter(v => v.cat === "phrase"));
+      const picked = [
+        ...words.slice(0, 8).map((w, i) => ({ word: w, style: i % 3 === 0 ? "pic" : (i % 2 ? "frToDe" : "deToFr") })),
+        ...phrases.slice(0, 4).map(w => ({ word: w, style: "sentence" }))
+      ];
+      quizItems = shuffle(picked);
+      quizIdx = 0;
+      quizScore = 0;
+      document.getElementById("quiz-intro").style.display = "none";
+      document.getElementById("quiz-start").style.display = "none";
+      document.getElementById("quiz-end").style.display = "none";
+      document.getElementById("quiz-bar-wrap").style.display = "block";
+      document.getElementById("quiz-meta").style.display = "block";
+      document.getElementById("quiz-prompt").style.display = "block";
+      document.getElementById("quiz-choices").style.display = "grid";
+      showQuiz();
+    }
+    function showQuiz() {
+      stopSpeak();
+      const q = quizItems[quizIdx];
+      if (!q) {
+        ["quiz-choices", "quiz-listen", "quiz-prompt", "quiz-meta", "quiz-bar-wrap", "quiz-pic"].forEach(id => {
+          document.getElementById(id).style.display = "none";
+        });
+        document.getElementById("quiz-end").style.display = "block";
+        document.getElementById("quiz-score").textContent = quizScore + " / " + quizItems.length;
+        return;
+      }
+      const w = q.word;
+      document.getElementById("quiz-meta").textContent = `Frage ${quizIdx + 1} von ${quizItems.length}`;
+      document.getElementById("quiz-progress").style.width = `${(quizIdx / quizItems.length) * 100}%`;
+      document.getElementById("quiz-feedback").textContent = "";
+      document.getElementById("quiz-feedback").className = "feedback";
+      const picBox = document.getElementById("quiz-pic");
+      const listen = document.getElementById("quiz-listen");
+      picBox.style.display = "none";
+      listen.style.display = "none";
+      let prompt = "";
+      let options = [];
+      const mates = shuffle(poolFor(w)).slice(0, 2);
+      if (q.style === "pic") {
+        prompt = "Wie heißt das auf Französisch?";
+        picBox.innerHTML = pic(w.icon, "");
+        picBox.style.display = "block";
+        options = shuffle([w, ...mates]).map(o => ({ id: o.id, label: o.fr }));
+      } else if (q.style === "deToFr") {
+        prompt = "Französisch für: " + w.de;
+        options = shuffle([w, ...mates]).map(o => ({ id: o.id, label: o.fr }));
+      } else if (q.style === "frToDe") {
+        prompt = "Deutsch für: " + w.fr;
+        listen.style.display = "inline-flex";
+        listen.onclick = () => speak(w.fr, "fr", true);
+        quizSpeakTimer = setTimeout(() => speak(w.fr, "fr", true), 160);
+        options = shuffle([w, ...mates]).map(o => ({ id: o.id, label: o.de }));
+      } else {
+        prompt = "Übersetze:\n" + w.exDe;
+        options = shuffle([w, ...mates]).map(o => ({ id: o.id, label: o.fr }));
+      }
+      document.getElementById("quiz-prompt").textContent = prompt;
+      document.getElementById("quiz-choices").innerHTML = options.map(o =>
+        `<button type="button" class="choice" data-id="${o.id}">${esc(o.label)}</button>`
+      ).join("");
+      document.getElementById("quiz-choices").onclick = (e) => {
+        const b = e.target.closest(".choice");
+        if (!b || b.disabled) return;
+        document.querySelectorAll("#quiz-choices .choice").forEach(c => {
+          c.disabled = true;
+          if (c.dataset.id === w.id) c.classList.add("correct");
+        });
+        const fb = document.getElementById("quiz-feedback");
+        if (b.dataset.id === w.id) {
+          quizScore++;
+          fb.textContent = "Super! " + w.fr;
+          fb.className = "feedback good";
+          speak(w.fr, "fr");
+        } else {
+          b.classList.add("wrong");
+          fb.textContent = w.fr + " — " + w.de;
+          fb.className = "feedback bad";
+        }
+        const round = quizRound;
+        quizNeedsAdvance = true;
+        clearTimeout(quizAdvanceTimer);
+        quizAdvanceTimer = setTimeout(() => {
+          if (round !== quizRound) return;
+          advanceQuiz();
+        }, 1000);
+      };
+    }
+    document.getElementById("quiz-start").onclick = startQuiz;
+    document.getElementById("quiz-again").onclick = startQuiz;
+
+    function sentenceCards() {
+      const seen = new Set();
+      return VOCAB.filter(v => {
+        if (!/[.!?]$/.test(v.exDe.trim())) return false;
+        const key = v.ex.replace(/\s+/g, " ").trim();
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+    }
+    function generateWorksheet() {
+      const words = shuffle(VOCAB.filter(v => v.cat !== "phrase")).slice(0, 8).map((w, i) => ({ ...w, dir: i % 2 === 0 ? "deToFr" : "frToDe" }));
+      const sentences = shuffle(sentenceCards()).slice(0, 2);
+      const today = new Date().toLocaleDateString("de-DE", { day: "numeric", month: "short", year: "numeric" });
+      const wordsHtml = words.map(w => {
+        const prompt = w.dir === "deToFr" ? w.de : w.fr;
+        const pill = w.dir === "deToFr" ? `<span class="dir-pill">DE → FR</span>` : `<span class="dir-pill frde">FR → DE</span>`;
+        return `<li class="ws-item"><div>${pill}${esc(prompt)}<span class="write-line"></span></div></li>`;
+      }).join("");
+      const sentHtml = sentences.map(s =>
+        `<li class="ws-item"><div><span class="dir-pill sent">DE → FR</span>${esc(s.exDe)}<span class="write-line"></span><span class="write-line"></span></div></li>`
+      ).join("");
+      const el = document.getElementById("worksheet");
+      el.dataset.ready = "1";
+      el.innerHTML = `
+        <header class="worksheet-header">
+          <h1>Vocabulaire 1 · Personen und Kleidung</h1>
+          <div>8 Wörter gemischt + 2 Sätze DE → FR</div>
+        </header>
+        <div class="ws-meta"><div>Name: <span></span></div><div>Datum: ${today}</div><div>Punkte: ____ / 10</div></div>
+        <h2 class="ws-section-title">A) Wörter</h2>
+        <ol class="ws-list">${wordsHtml}</ol>
+        <h2 class="ws-section-title">B) Sätze — Deutsch → Französisch</h2>
+        <ol class="ws-list">${sentHtml}</ol>
+        <section class="answer-key">
+          <h2>Lösungen</h2>
+          <ol>${words.map(w => `<li><strong>${esc(w.dir === "deToFr" ? w.fr : w.de)}</strong> (${esc(w.dir === "deToFr" ? w.de : w.fr)})</li>`).join("")}</ol>
+          <ol>${sentences.map(s => `<li><strong>${esc(s.ex)}</strong><br>${esc(s.exDe)}</li>`).join("")}</ol>
+        </section>`;
+    }
+    document.getElementById("ws-generate").onclick = generateWorksheet;
+    document.getElementById("ws-print").onclick = () => {
+      if (!document.getElementById("worksheet").dataset.ready) generateWorksheet();
+      window.print();
+    };
+    window.addEventListener("beforeprint", () => {
+      if (!document.getElementById("worksheet").dataset.ready) generateWorksheet();
+    });
+
+    renderFilters();
+    renderGrid();
+  </script>
+</body>
+</html>
