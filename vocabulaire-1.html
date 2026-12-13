@@ -534,11 +534,21 @@
     let practiceSpeakTimer = 0;
     let quizSpeakTimer = 0;
     let quizAdvanceTimer = 0;
+    let quizAdvancePending = false;
     function stopSpeak() {
       clearTimeout(practiceSpeakTimer);
       clearTimeout(quizSpeakTimer);
       clearTimeout(quizAdvanceTimer);
       if (window.speechSynthesis) speechSynthesis.cancel();
+    }
+    function scheduleQuizAdvance() {
+      clearTimeout(quizAdvanceTimer);
+      quizAdvancePending = true;
+      quizAdvanceTimer = setTimeout(() => {
+        quizAdvancePending = false;
+        quizIdx++;
+        showQuiz();
+      }, 1000);
     }
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -550,6 +560,7 @@
         document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
         if (btn.dataset.tab === "practice") startPractice();
         if (btn.dataset.tab === "print" && !document.getElementById("worksheet").dataset.ready) generateWorksheet();
+        if (btn.dataset.tab === "quiz" && quizAdvancePending) scheduleQuizAdvance();
       });
     });
 
@@ -605,6 +616,7 @@
     let quizIdx = 0;
     let quizScore = 0;
     function startQuiz() {
+      quizAdvancePending = false;
       const words = shuffle(VOCAB.filter(v => v.cat !== "phrase"));
       const phrases = shuffle(VOCAB.filter(v => v.cat === "phrase"));
       const picked = [
@@ -686,7 +698,7 @@
           fb.textContent = w.fr + " — " + w.de;
           fb.className = "feedback bad";
         }
-        quizAdvanceTimer = setTimeout(() => { quizIdx++; showQuiz(); }, 1000);
+        scheduleQuizAdvance();
       };
     }
     document.getElementById("quiz-start").onclick = startQuiz;
