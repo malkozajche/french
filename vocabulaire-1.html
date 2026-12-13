@@ -284,9 +284,11 @@
 
     <section id="panel-quiz" class="panel">
       <div class="stage" id="quiz-stage">
-        <p class="q-meta">Quiz · Bilder, Wörter, Sätze</p>
-        <p class="q-prompt">12 Fragen, beide Richtungen</p>
-        <div class="cta-row"><button class="btn mango" id="quiz-start" type="button">Quiz starten</button></div>
+        <div id="quiz-intro">
+          <p class="q-meta">Quiz · Bilder, Wörter, Sätze</p>
+          <p class="q-prompt">12 Fragen, beide Richtungen</p>
+          <div class="cta-row"><button class="btn mango" id="quiz-start" type="button">Quiz starten</button></div>
+        </div>
         <div class="progress-bar" id="quiz-bar-wrap" style="display:none"><div class="progress-fill" id="quiz-progress"></div></div>
         <p class="q-meta" id="quiz-meta" style="display:none"></p>
         <div class="pic-lg" id="quiz-pic" style="display:none"></div>
@@ -319,7 +321,7 @@
     const VOCAB = [
       { id: "clip", cat: "people", icon: "i-clip", fr: "un clip", ipa: "[œ̃ klip]", de: "ein Videoclip",
         ex: "La classe va enregistrer un clip vidéo.", exDe: "Die Klasse wird einen Videoclip aufnehmen." },
-      { id: "homme", cat: "people", icon: "i-homme", fr: "un homme", ipa: "[œ̃ ɔm]", de: "ein Mann",
+      { id: "homme", cat: "people", icon: "i-homme", fr: "un homme", ipa: "[œ̃ nɔm]", de: "ein Mann",
         ex: "Qui est l'homme là-bas ? — C'est le père de Hakim.", exDe: "Wer ist der Mann dort? — Das ist Hakims Vater." },
       { id: "sourire", cat: "people", icon: "i-sourire", fr: "le sourire", ipa: "[lə suʁiʁ]", de: "das Lächeln",
         ex: "Elle a un beau sourire.", exDe: "Sie hat ein schönes Lächeln." },
@@ -334,8 +336,9 @@
       { id: "court", cat: "look", icon: "i-court", fr: "court / courte", ipa: "[kuʁ / kuʁt]", de: "kurz",
         ex: "Elle a les cheveux courts.", exDe: "Sie hat kurze Haare.",
         note: "Bei Körperteilen immer les: les cheveux, les yeux." },
-      { id: "brun", cat: "look", icon: "i-brun", fr: "brun / brune", ipa: "[bʁœ̃ / bʁyn]", de: "braun",
-        ex: "Elle a les cheveux bruns.", exDe: "Sie hat braune Haare." },
+      { id: "brun", cat: "look", icon: "i-brun", fr: "brun / brune", ipa: "[bʁœ̃ / bʁyn]", de: "braun (Haare)",
+        ex: "Elle a les cheveux bruns.", exDe: "Sie hat braune Haare.",
+        note: "Im Buch steht „braun“. Für Haare — marron ist für Augen." },
       { id: "blond", cat: "look", icon: "i-blond", fr: "blond / blonde", ipa: "[blɔ̃ / blɔ̃d]", de: "blond",
         ex: "Elle n'est pas blonde.", exDe: "Sie ist nicht blond." },
       { id: "roux", cat: "look", icon: "i-roux", fr: "roux / rousse", ipa: "[ʁu / ʁus]", de: "rothaarig",
@@ -363,7 +366,7 @@
         ex: "Elle porte une robe noire.", exDe: "Sie trägt ein schwarzes Kleid." },
       { id: "jean", cat: "clothes", icon: "i-jean", fr: "un jean", ipa: "[œ̃ dʒin]", de: "eine Jeans",
         ex: "Il porte un jean.", exDe: "Er trägt eine Jeans." },
-      { id: "anorak", cat: "clothes", icon: "i-anorak", fr: "un anorak", ipa: "[œ̃ anɔʁak]", de: "ein Anorak",
+      { id: "anorak", cat: "clothes", icon: "i-anorak", fr: "un anorak", ipa: "[œ̃ nanɔʁak]", de: "ein Anorak",
         ex: "Prends ton anorak, il pleut.", exDe: "Nimm deinen Anorak, es regnet." },
       { id: "masque", cat: "clothes", icon: "i-masque", fr: "un masque", ipa: "[œ̃ mask]", de: "eine Maske",
         ex: "Il porte un masque.", exDe: "Er trägt eine Maske.",
@@ -527,8 +530,19 @@
       speak(btn.dataset.text, btn.dataset.speak, btn.dataset.slow === "1");
     });
 
+    let practiceSpeakTimer = 0;
+    let quizSpeakTimer = 0;
+    let quizAdvanceTimer = 0;
+    function stopSpeak() {
+      clearTimeout(practiceSpeakTimer);
+      clearTimeout(quizSpeakTimer);
+      clearTimeout(quizAdvanceTimer);
+      if (window.speechSynthesis) speechSynthesis.cancel();
+    }
+
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
+        stopSpeak();
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
         btn.classList.add("active");
@@ -546,6 +560,7 @@
       showPractice();
     }
     function showPractice() {
+      stopSpeak();
       const item = practiceList[practiceIdx];
       if (!item) return;
       document.getElementById("practice-meta").textContent = `Wort ${practiceIdx + 1} von ${practiceList.length}`;
@@ -560,7 +575,7 @@
       ).join("");
       const play = () => speak(item.fr, "fr", true);
       document.getElementById("practice-listen").onclick = play;
-      setTimeout(play, 180);
+      practiceSpeakTimer = setTimeout(play, 180);
       document.getElementById("practice-choices").onclick = (e) => {
         const b = e.target.closest(".choice");
         if (!b || b.disabled) return;
@@ -598,6 +613,7 @@
       quizItems = shuffle(picked);
       quizIdx = 0;
       quizScore = 0;
+      document.getElementById("quiz-intro").style.display = "none";
       document.getElementById("quiz-start").style.display = "none";
       document.getElementById("quiz-end").style.display = "none";
       document.getElementById("quiz-bar-wrap").style.display = "block";
@@ -607,6 +623,7 @@
       showQuiz();
     }
     function showQuiz() {
+      stopSpeak();
       const q = quizItems[quizIdx];
       if (!q) {
         ["quiz-choices", "quiz-listen", "quiz-prompt", "quiz-meta", "quiz-bar-wrap", "quiz-pic"].forEach(id => {
@@ -640,7 +657,7 @@
         prompt = "Deutsch für: " + w.fr;
         listen.style.display = "inline-flex";
         listen.onclick = () => speak(w.fr, "fr", true);
-        setTimeout(() => speak(w.fr, "fr", true), 160);
+        quizSpeakTimer = setTimeout(() => speak(w.fr, "fr", true), 160);
         options = shuffle([w, ...mates]).map(o => ({ id: o.id, label: o.de }));
       } else {
         prompt = "Übersetze:\n" + w.exDe;
@@ -668,16 +685,25 @@
           fb.textContent = w.fr + " — " + w.de;
           fb.className = "feedback bad";
         }
-        setTimeout(() => { quizIdx++; showQuiz(); }, 1000);
+        quizAdvanceTimer = setTimeout(() => { quizIdx++; showQuiz(); }, 1000);
       };
     }
     document.getElementById("quiz-start").onclick = startQuiz;
     document.getElementById("quiz-again").onclick = startQuiz;
 
+    function sentenceCards() {
+      const seen = new Set();
+      return VOCAB.filter(v => {
+        if (!/[.!?]$/.test(v.exDe.trim())) return false;
+        const key = v.ex.replace(/\s+/g, " ").trim();
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+    }
     function generateWorksheet() {
       const words = shuffle(VOCAB.filter(v => v.cat !== "phrase")).slice(0, 8).map((w, i) => ({ ...w, dir: i % 2 === 0 ? "deToFr" : "frToDe" }));
-      const used = new Set(words.map(w => w.id));
-      const sentences = shuffle(VOCAB.filter(v => !used.has(v.id))).slice(0, 2);
+      const sentences = shuffle(sentenceCards()).slice(0, 2);
       const today = new Date().toLocaleDateString("de-DE", { day: "numeric", month: "short", year: "numeric" });
       const wordsHtml = words.map(w => {
         const prompt = w.dir === "deToFr" ? w.de : w.fr;
@@ -710,6 +736,9 @@
       if (!document.getElementById("worksheet").dataset.ready) generateWorksheet();
       window.print();
     };
+    window.addEventListener("beforeprint", () => {
+      if (!document.getElementById("worksheet").dataset.ready) generateWorksheet();
+    });
 
     renderFilters();
     renderGrid();
