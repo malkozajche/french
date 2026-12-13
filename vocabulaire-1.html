@@ -534,14 +534,23 @@
     let practiceSpeakTimer = 0;
     let quizSpeakTimer = 0;
     let quizAdvanceTimer = 0;
+    let quizNeedsAdvance = false;
     function stopSpeak() {
       clearTimeout(practiceSpeakTimer);
       clearTimeout(quizSpeakTimer);
       if (window.speechSynthesis) speechSynthesis.cancel();
     }
+    function advanceQuiz() {
+      if (!quizNeedsAdvance || !document.getElementById("panel-quiz").classList.contains("active")) return;
+      quizNeedsAdvance = false;
+      clearTimeout(quizAdvanceTimer);
+      quizIdx++;
+      showQuiz();
+    }
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
+        const wasQuiz = document.getElementById("panel-quiz").classList.contains("active");
         stopSpeak();
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
@@ -549,6 +558,7 @@
         document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
         if (btn.dataset.tab === "practice") startPractice();
         if (btn.dataset.tab === "print" && !document.getElementById("worksheet").dataset.ready) generateWorksheet();
+        if (btn.dataset.tab === "quiz" && !wasQuiz) advanceQuiz();
       });
     });
 
@@ -606,6 +616,7 @@
     let quizRound = 0;
     function startQuiz() {
       quizRound++;
+      quizNeedsAdvance = false;
       clearTimeout(quizAdvanceTimer);
       const words = shuffle(VOCAB.filter(v => v.cat !== "phrase"));
       const phrases = shuffle(VOCAB.filter(v => v.cat === "phrase"));
@@ -689,11 +700,11 @@
           fb.className = "feedback bad";
         }
         const round = quizRound;
+        quizNeedsAdvance = true;
         clearTimeout(quizAdvanceTimer);
         quizAdvanceTimer = setTimeout(() => {
           if (round !== quizRound) return;
-          quizIdx++;
-          showQuiz();
+          advanceQuiz();
         }, 1000);
       };
     }
