@@ -626,7 +626,8 @@
       showQuiz();
     }
     function showQuiz() {
-      stopSpeak();
+      const quizVisible = document.getElementById("panel-quiz").classList.contains("active");
+      if (quizVisible) stopSpeak();
       const q = quizItems[quizIdx];
       if (!q) {
         ["quiz-choices", "quiz-listen", "quiz-prompt", "quiz-meta", "quiz-bar-wrap", "quiz-pic"].forEach(id => {
@@ -660,7 +661,7 @@
         prompt = "Deutsch für: " + w.fr;
         listen.style.display = "inline-flex";
         listen.onclick = () => speak(w.fr, "fr", true);
-        quizSpeakTimer = setTimeout(() => speak(w.fr, "fr", true), 160);
+        if (quizVisible) quizSpeakTimer = setTimeout(() => speak(w.fr, "fr", true), 160);
         options = shuffle([w, ...mates]).map(o => ({ id: o.id, label: o.de }));
       } else {
         prompt = "Übersetze:\n" + w.exDe;
